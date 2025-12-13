@@ -27,6 +27,10 @@ export class Movie {
     @Column({ type: 'float', default: 0 })
     rating: number;
 
+    @ApiProperty({ example: 'https://example.com/poster.jpg', description: 'URL to the movie poster image' })
+    @Column({ nullable: true, default: null })
+    poster_url: string;
+
     @CreateDateColumn()
     created_at: Date;
 

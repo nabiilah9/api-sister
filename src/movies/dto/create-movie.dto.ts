@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsDateString, IsNumber, Min, Max } from 'class-validator';
+import { IsString, IsNotEmpty, IsDateString, IsNumber, Min, Max, IsOptional, IsUrl } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateMovieDto {
@@ -26,4 +26,10 @@ export class CreateMovieDto {
     @Min(0)
     @Max(10)
     rating: number;
+
+    @ApiProperty({ example: 'https://example.com/poster.jpg', description: 'URL to the movie poster image', required: false })
+    @IsOptional()
+    @IsString()
+    poster_url?: string;
 }
+

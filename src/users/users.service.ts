@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
+import { IUserResponse } from '../interfaces';
 
 @Injectable()
 export class UsersService {
@@ -12,17 +13,21 @@ export class UsersService {
     private usersRepository: Repository<User>,
   ) { }
 
-  create(createUserDto: CreateUserDto) {
-    const user = this.usersRepository.create(createUserDto);
-    return this.usersRepository.save(user);
+  async create(createUserDto: CreateUserDto): Promise<IUserResponse> {
+    const userData = {
+      ...createUserDto,
+      isAdmin: createUserDto.isAdmin ?? false, // Default to false if not provided
+    };
+    const user = this.usersRepository.create(userData);
+    return this.usersRepository.save(user) as Promise<IUserResponse>;
   }
 
-  findAll() {
-    return this.usersRepository.find();
+  async findAll(): Promise<IUserResponse[]> {
+    return this.usersRepository.find() as Promise<IUserResponse[]>;
   }
 
-  findOne(id: number) {
-    return this.usersRepository.findOneBy({ id });
+  async findOne(id: number): Promise<IUserResponse | null> {
+    return this.usersRepository.findOneBy({ id }) as Promise<IUserResponse | null>;
   }
 
   findByEmail(email: string) {
