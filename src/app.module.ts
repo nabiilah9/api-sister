@@ -12,13 +12,21 @@ import { MoviesModule } from './movies/movies.module';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    // UBAH BAGIAN INI DARI SQLITE KE MARIADB
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
-        type: 'sqlite',
-        database: 'movie.db',
+        type: 'sqlite', // Ubah dari 'sqlite' ke 'mariadb'
+        
+        // Mengambil settingan dari file .env
+        // host: configService.get<string>('DB_HOST') || '10.232.62.200',
+        // port: configService.get<number>('DB_PORT') || 3306,
+        // username: configService.get<string>('DB_USERNAME') || 'root',
+        // password: configService.get<string>('DB_PASSWORD') || 'root',
+        // database: configService.get<string>('DB_NAME') || 'movies_db',
+        database: 'movies_db',
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
-        synchronize: true, // Auto-create tables (dev only)
+        synchronize: true, // Tetap true agar tabel dibuat otomatis
       }),
       inject: [ConfigService],
     }),
